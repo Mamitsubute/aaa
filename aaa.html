@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>理解度テスト</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .card.question1 {
+            background-color: #fffacd;
+        }
+        
+        .card.question2 {
+            background-color: #add8e6;
+        }
+        
+        .question {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+        
+        input[type="radio"] {
+            width: 18px;
+            height: 18px;
+        }
+        
+        label {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>理解度テスト</h1>
+        
+        <div class="card question1" id="questionCard">
+            <div class="question">問1.正解を選んでください。</div>
+            <div class="radio-group">
+                <div class="radio-option">
+                    <input type="radio" id="q1a" name="question1" value="A">
+                    <label for="q1a">A</label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" id="q1b" name="question1" value="B">
+                    <label for="q1b">B</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questionCard = document.getElementById('questionCard');
+        const radioButtons = document.querySelectorAll('input[name="question1"]');
+        
+        radioButtons.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.checked) {
+                    // カードコンポーネントを問2に書き換え
+                    questionCard.className = 'card question2';
+                    questionCard.innerHTML = `
+                        <div class="question">問2.正解を選んでください。</div>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="q2a" name="question2" value="A">
+                                <label for="q2a">A</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="q2b" name="question2" value="B">
+                                <label for="q2b">B</label>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
